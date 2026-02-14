@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Pantalla de Carga -->
+    <div id="loader">
+        <div class="heart-loader"></div>
+        <p>Preparando una sorpresa...</p>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main id="main-content" class="hidden">
+        
+        <!-- Encabezado -->
+        <header>
+            <h1>Para el amor de mi vida</h1>
+            <p class="subtitle">Cada momento contigo es un regalo.</p>
+        </header>
+
+        <!-- Galería de Fotos (Slider Horizontal para Móvil) -->
+        <section class="gallery-container">
+            <h2>Nuestros Momentos</h2>
+            <div class="gallery-slider">
+                <!-- Placeholder 1 -->
+                <div class="photo-card" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2000&auto=format&fit=crop');">
+                    <div class="photo-overlay">
+                        <p>Tu sonrisa ❤️</p>
+                    </div>
+                </div>
+                <!-- Placeholder 2 -->
+                <div class="photo-card" style="background-image: url('https://images.unsplash.com/photo-1516589178581-a77269f21676?q=80&w=2000&auto=format&fit=crop');">
+                    <div class="photo-overlay">
+                        <p>Juntos por siempre</p>
+                    </div>
+                </div>
+                <!-- Placeholder 3 -->
+                <div class="photo-card" style="background-image: url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=2000&auto=format&fit=crop');">
+                    <div class="photo-overlay">
+                        <p>Nuestra aventura</p>
+                    </div>
+                </div>
+                <!-- Placeholder 4 -->
+                <div class="photo-card" style="background-image: url('https://images.unsplash.com/photo-1522673607200-16450ca9ab4c?q=80&w=2000&auto=format&fit=crop');">
+                    <div class="photo-overlay">
+                        <p>Te amo</p>
+                    </div>
+                </div>
+                <!-- Nota: El usuario reemplazará estas URLs con sus fotos -->
+            </div>
+            <p class="hint">Desliza para ver más <i class="fas fa-arrow-right"></i></p>
+        </section>
+
+        <!-- El Corazón / La Carta (Elemento Central) -->
+        <section class="envelope-section">
+            <p class="open-me">Tengo algo para decirte...</p>
+            <div class="envelope-wrapper" id="openEnvelope">
+                <div class="envelope">
+                    <div class="front flap"></div>
+                    <div class="front pocket"></div>
+                    <div class="letter">
+                        <div class="text-lines"></div>
+                        <div class="text-lines"></div>
+                        <div class="text-lines"></div>
+                    </div>
+                </div>
+                <div class="heart-seal"><i class="fas fa-heart"></i></div>
+            </div>
+        </section>
+
+        <!-- Reproductor de Música -->
+        <div class="music-player">
+            <button id="musicToggle" class="music-btn">
+                <i class="fas fa-play"></i>
+            </button>
+            <div class="visualizer">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <!-- Nota: Reemplazar 'music/song.mp3' con la canción real -->
+            <audio id="bgMusic" loop>
+                <source src="music/song.mp3" type="audio/mpeg">
+                Tu navegador no soporta el audio.
+            </audio>
+        </div>
+
+    </main>
+
+    <!-- Modal de la Carta -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content paper">
+            <span class="close-modal">&times;</span>
+            <div class="paper-content">
+                <h2>Mi Amor,</h2>
+                <p id="typewriter-text">
+                    <!-- El texto de la carta se escribirá aquí con JS -->
+                </p>
+                <p class="signature">Siempre tuyo,<br><span>[Tu Nombre]</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
