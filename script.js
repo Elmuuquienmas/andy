@@ -18,9 +18,13 @@ Quería hacer algo especial para ti, algo que pudieras llevar contigo siempre.
 
 Desde que llegaste a mi vida, todo tiene más color. Eres mi musa, mi compañera y mi mejor amiga.
 
+Te amo por ser quien eres y estoy orgulloso de todo lo que haces no quisiera estar con nadie mas en el mundo.
+
+Agradezco cada momento que paso contigo y espero que podamos seguir creando recuerdos juntos.
+
 Espero que este pequeño detalle te saque una sonrisa. Te amo más de lo que las palabras pueden expresar.
 
-¡Feliz día! ❤️
+¡Feliz día y gracias por estos tres años amandote! ❤️
     `.trim();
 
     // --- Funciones ---
