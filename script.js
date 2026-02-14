@@ -12,16 +12,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- Configuración de la Carta (EDITA AQUÍ) ---
     const letterContent = `
-    Hola mi amor,
+Hola mi amor,
 
-    Quería hacer algo especial para ti, algo que pudieras llevar contigo siempre.
-    
-    Desde que llegaste a mi vida, todo tiene más color. Eres mi musa, mi compañera y mi mejor amiga.
-    
-    Espero que este pequeño detalle te saque una sonrisa. Te amo más de lo que las palabras pueden expresar.
-    
-    ¡Feliz día! ❤️
-    `;
+Quería hacer algo especial para ti, algo que pudieras llevar contigo siempre.
+
+Desde que llegaste a mi vida, todo tiene más color. Eres mi musa, mi compañera y mi mejor amiga.
+
+Espero que este pequeño detalle te saque una sonrisa. Te amo más de lo que las palabras pueden expresar.
+
+¡Feliz día! ❤️
+    `.trim();
 
     // --- Funciones ---
 
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3. Animación del Sobre y Carta
     envelope.addEventListener("click", () => {
         envelope.classList.add("open");
-        
+
         // Esperar a que termine la animación del sobre para mostrar el modal
         setTimeout(() => {
             openModal();
@@ -99,25 +99,34 @@ document.addEventListener("DOMContentLoaded", () => {
     // 4. Efecto Máquina de Escribir
     let i = 0;
     let isTyping = false;
+    let textArray = [];
 
     function startTypewriter() {
         if (isTyping) return; // Evitar reinicios si ya está escribiendo
         isTyping = true;
-        typewriterText.innerHTML = ""; // Limpiar texto anterior
+
+        // Usar Array.from para manejar correctamente emojis y caracteres especiales
+        textArray = Array.from(letterContent);
+        typewriterText.innerHTML = "";
         i = 0;
         typeWriter();
     }
 
     function typeWriter() {
-        if (i < letterContent.length) {
-            // Tratar saltos de línea
-            if (letterContent.charAt(i) === '\n') {
+        if (i < textArray.length) {
+            const char = textArray[i];
+
+            // Tratar saltos de línea explícitos en el string
+            if (char === '\n') {
                 typewriterText.innerHTML += '<br>';
             } else {
-                typewriterText.innerHTML += letterContent.charAt(i);
+                typewriterText.innerHTML += char;
             }
+
             i++;
-            setTimeout(typeWriter, 50); // Velocidad de escritura
+            // Velocidad variable para efecto más natural
+            const speed = Math.random() * (100 - 30) + 30;
+            setTimeout(typeWriter, speed);
         } else {
             isTyping = false;
         }
