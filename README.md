@@ -11,10 +11,10 @@ Para cambiar el texto de la carta:
 3. Cambia el texto dentro de las comillas invertidas (`` ` ``). ¡Puedes usar emojis!
 
 ### 2. 🎵 La Música
-1. Elige una canción en formato `.mp3` que le guste.
-2. Renombra el archivo a `song.mp3`.
-3. Colócalo dentro de la carpeta `music`.
-   - *Nota:* Si prefieres usar otro nombre, edita el archivo `index.html` y busca `<source src="music/song.mp3"`.
+Para que la playlist funcione correctamente en internet (Vercel), he renombrado los archivos para que sean más simples.
+1. Pon tus 3 canciones favoritas en la carpeta `music`.
+2. **IMPORTANTE:** Renómbralas a `song1.mp3`, `song2.mp3` y `song3.mp3`.
+3. Si quieres agregar más, edita el archivo `script.js` en la sección `playlist`.
 
 ### 3. 📸 Las Fotos
 1. Busca 4 fotos especiales.

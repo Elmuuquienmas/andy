@@ -13,7 +13,8 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Centrar verticalmente el contenido */
+    justify-content: center;
+    /* Centrar verticalmente el contenido */
 }
 
 /* Pantalla de Carga */
@@ -62,12 +63,29 @@ body {
 }
 
 @keyframes heartbeat {
-    0% { transform: rotate(45deg) scale(0.8); }
-    5% { transform: rotate(45deg) scale(0.9); }
-    10% { transform: rotate(45deg) scale(0.8); }
-    15% { transform: rotate(45deg) scale(1.0); }
-    50% { transform: rotate(45deg) scale(0.8); }
-    100% { transform: rotate(45deg) scale(0.8); }
+    0% {
+        transform: rotate(45deg) scale(0.8);
+    }
+
+    5% {
+        transform: rotate(45deg) scale(0.9);
+    }
+
+    10% {
+        transform: rotate(45deg) scale(0.8);
+    }
+
+    15% {
+        transform: rotate(45deg) scale(1.0);
+    }
+
+    50% {
+        transform: rotate(45deg) scale(0.8);
+    }
+
+    100% {
+        transform: rotate(45deg) scale(0.8);
+    }
 }
 
 /* Contenido Principal */
@@ -117,19 +135,35 @@ header .subtitle {
     gap: 15px;
     padding-bottom: 20px;
     scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch; /* Suavidad en iOS */
+    -webkit-overflow-scrolling: touch;
+    /* Suavidad en iOS */
 }
 
 .photo-card {
-    flex: 0 0 80%; /* Ocupa el 80% del ancho en móvil */
-    height: 300px; /* Altura fija */
-    background-size: cover;
-    background-position: center;
+    flex: 0 0 80%;
+    /* Ocupa el 80% del ancho en móvil */
+    height: 350px;
+    /* Aumentado un poco para mejor visión */
+    background: #000;
+    /* Fondo negro para resaltar la foto */
     border-radius: 15px;
     scroll-snap-align: center;
     position: relative;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease;
+    overflow: hidden;
+    /* Para que la imagen no salga */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Muestra toda la imagen sin cortar */
+    display: block;
 }
 
 .photo-overlay {
@@ -137,17 +171,27 @@ header .subtitle {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
     color: white;
-    padding: 10px;
+    padding: 20px 10px 10px;
+    /* Más padding arriba para el gradiente */
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
-    opacity: 0;
+    opacity: 1;
+    /* Siempre visible en móvil para mejor UX, o mantener hover */
     transition: opacity 0.3s ease;
+    z-index: 2;
 }
 
-.photo-card:hover .photo-overlay {
-    opacity: 1;
+/* En móvil, mostrar overlay siempre o al tocar */
+@media (hover: hover) {
+    .photo-overlay {
+        opacity: 0;
+    }
+
+    .photo-card:hover .photo-overlay {
+        opacity: 1;
+    }
 }
 
 /* Animación del Sobre */
@@ -172,7 +216,8 @@ header .subtitle {
     width: 200px;
     height: 140px;
     cursor: pointer;
-    perspective: 1000px; /* Para efecto 3D */
+    perspective: 1000px;
+    /* Para efecto 3D */
 }
 
 /* Partes del sobre */
@@ -180,10 +225,12 @@ header .subtitle {
     position: relative;
     width: 100%;
     height: 100%;
-    background: #f1c40f; /* Color base del sobre */
+    background: #f1c40f;
+    /* Color base del sobre */
     border-radius: 0 0 10px 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    background-color: #e67e22; /* Naranja/Marrón cálido */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: #e67e22;
+    /* Naranja/Marrón cálido */
 }
 
 .flap {
@@ -191,9 +238,12 @@ header .subtitle {
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%; /* Cubre todo hasta abrirse */
-    background-color: #d35400; /* Un poco más oscuro */
-    clip-path: polygon(0 0, 50% 50%, 100% 0); /* Triángulo superior */
+    height: 100%;
+    /* Cubre todo hasta abrirse */
+    background-color: #d35400;
+    /* Un poco más oscuro */
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    /* Triángulo superior */
     transform-origin: top;
     transition: transform 0.6s ease;
     z-index: 3;
@@ -206,21 +256,26 @@ header .subtitle {
     width: 100%;
     height: 100%;
     background-color: #e67e22;
-    clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 0 100%); /* Forma de bolsillo */
-    z-index: 2; /* Encima de la carta, debajo de la solapa cerrada */
+    clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 0 100%);
+    /* Forma de bolsillo */
+    z-index: 2;
+    /* Encima de la carta, debajo de la solapa cerrada */
 }
 
 .letter {
     position: absolute;
-    top: 10px; /* Ligeramente asomando */
+    top: 10px;
+    /* Ligeramente asomando */
     left: 10px;
     width: calc(100% - 20px);
     height: calc(100% - 20px);
     background: #fff;
     padding: 10px;
-    transition: transform 0.6s ease 0.3s; /* Delay para salir después de abrir */
-    z-index: 1; /* Dentro */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.6s ease 0.3s;
+    /* Delay para salir después de abrir */
+    z-index: 1;
+    /* Dentro */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -240,7 +295,8 @@ header .subtitle {
     transform: translate(-50%, -50%);
     color: #c0392b;
     font-size: 2rem;
-    z-index: 4; /* Encima de todo */
+    z-index: 4;
+    /* Encima de todo */
     transition: transform 0.3s ease, opacity 0.3s ease;
     animation: pulse 1.5s infinite;
 }
@@ -248,11 +304,13 @@ header .subtitle {
 /* Estado Abierto (cuando se añade la clase .open via JS) */
 .envelope-wrapper.open .flap {
     transform: rotateX(180deg);
-    z-index: 0; /* Pasa atrás */
+    z-index: 0;
+    /* Pasa atrás */
 }
 
 .envelope-wrapper.open .letter {
-    transform: translateY(-50px); /* Sale hacia arriba */
+    transform: translateY(-50px);
+    /* Sale hacia arriba */
 }
 
 .envelope-wrapper.open .heart-seal {
@@ -305,9 +363,17 @@ header .subtitle {
     height: 5px;
 }
 
-.visualizer span:nth-child(2) { animation-delay: 0.1s; }
-.visualizer span:nth-child(3) { animation-delay: 0.2s; }
-.visualizer span:nth-child(4) { animation-delay: 0.3s; }
+.visualizer span:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.visualizer span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.visualizer span:nth-child(4) {
+    animation-delay: 0.3s;
+}
 
 .paused span {
     animation-play-state: paused;
@@ -316,7 +382,8 @@ header .subtitle {
 
 /* Modal de la Carta */
 .modal {
-    display: none; /* Oculto por defecto */
+    display: none;
+    /* Oculto por defecto */
     position: fixed;
     z-index: 2000;
     left: 0;
@@ -324,7 +391,8 @@ header .subtitle {
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0,0,0,0.6); /* Fondo oscuro semitransparente */
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Fondo oscuro semitransparente */
     backdrop-filter: blur(5px);
     justify-content: center;
     align-items: center;
@@ -337,22 +405,26 @@ header .subtitle {
 }
 
 .modal-content.paper {
-    background: #fffdf0; /* Color papel viejo/crema */
+    background: #fffdf0;
+    /* Color papel viejo/crema */
     padding: 40px;
     border: 1px solid #dcdcdc;
     width: 90%;
     max-width: 500px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     position: relative;
     border-radius: 5px;
-    font-family: 'Dancing Script', cursive; /* Fuente manuscrita */
+    font-family: 'Dancing Script', cursive;
+    /* Fuente manuscrita */
     font-size: 1.3rem;
     line-height: 1.6;
     transform: scale(0.7);
     transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     background-image: linear-gradient(#999 1px, transparent 1px);
-    background-size: 100% 1.6em; /* Líneas de cuaderno */
-    line-height: 1.6em; /* Alinear texto con líneas */
+    background-size: 100% 1.6em;
+    /* Líneas de cuaderno */
+    line-height: 1.6em;
+    /* Alinear texto con líneas */
 }
 
 .modal.show .modal-content {
@@ -393,21 +465,45 @@ header .subtitle {
 }
 
 @keyframes fadeD {
-    to { opacity: 1; transform: translateY(0); }
-    from { opacity: 0; transform: translateY(-20px); }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
 }
 
 @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-    from { opacity: 0; transform: translateY(20px); }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
 }
 
 @keyframes pulse {
-    0% { transform: translate(-50%, -50%) scale(1); }
-    50% { transform: translate(-50%, -50%) scale(1.2); }
-    100% { transform: translate(-50%, -50%) scale(1); }
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
 }
 
 @keyframes bounce {
-    to { height: 20px; }
+    to {
+        height: 20px;
+    }
 }

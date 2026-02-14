@@ -10,6 +10,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const bgMusic = document.getElementById("bgMusic");
     const visualizerSpans = document.querySelectorAll(".visualizer span");
 
+    // --- Conversión automática de HEIC ---
+    // Busca todas las imágenes que tengan data-heic="true" o terminen en .heic/.HEIC
+    const heicImages = document.querySelectorAll('img[src$=".HEIC"], img[src$=".heic"], img[data-heic="true"]');
+
+    heicImages.forEach(img => {
+        fetch(img.src)
+            .then(res => res.blob())
+            .then(blob => heic2any({ blob }))
+            .then(conversionResult => {
+                const url = URL.createObjectURL(conversionResult);
+                img.src = url;
+            })
+            .catch(e => {
+                console.warn("No se pudo convertir la imagen HEIC (quizás no es un HEIC válido o error de red):", e);
+                // Fallback opcional o dejar como está
+            });
+    });
+
     // --- Configuración de la Carta (EDITA AQUÍ) ---
     const letterContent = `
 Hola mi amor,
@@ -41,27 +59,64 @@ Espero que este pequeño detalle te saque una sonrisa. Te amo más de lo que las
 
     // 2. Música
     let isPlaying = false;
+    const playlist = [
+        "music/song1.mp3",
+        "music/song2.mp3",
+        "music/song3.mp3"
+    ];
+    let currentTrackIndex = 0;
+
+    // Asegurarse de que no esté en bucle para que pase a la siguiente
+    bgMusic.loop = false;
+
+    function playTrack(index) {
+        if (index >= playlist.length) index = 0; // Volver al inicio
+        currentTrackIndex = index;
+        bgMusic.src = playlist[currentTrackIndex];
+        bgMusic.play()
+            .then(() => {
+                isPlaying = true;
+                updateMusicIcon();
+                visualizerSpans.forEach(span => span.style.animationPlayState = 'running');
+            })
+            .catch(error => console.log("Error al reproducir: ", error));
+    }
 
     function toggleMusic() {
         if (isPlaying) {
             bgMusic.pause();
-            musicBtn.innerHTML = '<i class="fas fa-play"></i>';
+            isPlaying = false;
+            updateMusicIcon();
             visualizerSpans.forEach(span => span.style.animationPlayState = 'paused');
         } else {
-            bgMusic.play().catch(error => console.log("Error al reproducir: ", error));
-            musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
-            visualizerSpans.forEach(span => span.style.animationPlayState = 'running');
+            // Si no tiene fuente o está pausada, reproducir
+            if (!bgMusic.src || bgMusic.src === "") {
+                playTrack(currentTrackIndex);
+            } else {
+                bgMusic.play().catch(error => console.log("Error: ", error));
+                isPlaying = true;
+                updateMusicIcon();
+                visualizerSpans.forEach(span => span.style.animationPlayState = 'running');
+            }
         }
-        isPlaying = !isPlaying;
     }
+
+    function updateMusicIcon() {
+        musicBtn.innerHTML = isPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+    }
+
+    // Cuando termina una canción, pasar a la siguiente
+    bgMusic.addEventListener('ended', () => {
+        playTrack(currentTrackIndex + 1);
+    });
 
     musicBtn.addEventListener("click", toggleMusic);
 
     // Intentar reproducir música al interactuar con cualquier parte de la página (para móviles)
     document.body.addEventListener("click", () => {
         if (!isPlaying && bgMusic.paused) {
-            // Descomentar si quieres que suene al primer toque en cualquier lado
-            // toggleMusic(); 
+            // Opcional: iniciar automáticamente al primer toque
+            // playTrack(0); 
         }
     }, { once: true });
 

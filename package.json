@@ -1,0 +1,12 @@
+{
+  "name": "regalo-para-ti",
+  "version": "1.0.0",
+  "description": "Una página web romántica con galería, música y carta.",
+  "main": "script.js",
+  "scripts": {
+    "start": "echo 'Proyecto Estatico - Usar Live Server o Vercel'"
+  },
+  "keywords": ["regalo", "amor", "web"],
+  "author": "Muu",
+  "license": "ISC"
+}

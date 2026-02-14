@@ -13,6 +13,8 @@
         rel="stylesheet">
     <!-- Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Heic2any para soporte de fotos de iPhone -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.3/heic2any.min.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -38,26 +40,29 @@
             <h2>Nuestros Momentos</h2>
             <div class="gallery-slider">
                 <!-- Foto 1 -->
-                <div class="photo-card" style="background-image: url('images/IMG_20251221_174422294.jpg');">
+                <div class="photo-card">
+                    <img src="images/IMG_20251221_174422294.jpg" alt="Foto 1" class="gallery-img">
                     <div class="photo-overlay">
                         <p>Nuestro momento ❤️</p>
                     </div>
                 </div>
                 <!-- Foto 2 -->
-                <div class="photo-card" style="background-image: url('images/IMG_7075.JPG');">
+                <div class="photo-card">
+                    <img src="images/IMG_7075.JPG" alt="Foto 2" class="gallery-img">
                     <div class="photo-overlay">
                         <p>Siempre juntos</p>
                     </div>
                 </div>
                 <!-- Foto 3 -->
-                <div class="photo-card"
-                    style="background-image: url('images/b2c3779d-e26a-4d15-b712-131e235fb355.jpg');">
+                <div class="photo-card">
+                    <img src="images/b2c3779d-e26a-4d15-b712-131e235fb355.jpg" alt="Foto 3" class="gallery-img">
                     <div class="photo-overlay">
                         <p>Te amo</p>
                     </div>
                 </div>
-                <!-- Foto 4 (Nota: Los archivos .HEIC pueden no verse en Windows/Android nativamente. Se sugiere convertir a JPG) -->
-                <div class="photo-card" style="background-image: url('images/IMG_6037.HEIC');">
+                <!-- Foto 4 (HEIC) -->
+                <div class="photo-card">
+                    <img src="images/IMG_6037.HEIC" alt="Foto 4" class="gallery-img" data-heic="true">
                     <div class="photo-overlay">
                         <p>Especial</p>
                     </div>
@@ -91,9 +96,9 @@
             <div class="visualizer">
                 <span></span><span></span><span></span><span></span>
             </div>
-            <!-- Nota: Reemplazar 'music/song.mp3' con la canción real -->
-            <audio id="bgMusic" loop>
-                <source src="music/song.mp3" type="audio/mpeg">
+            <!-- Playlist gestionada por JS, comienza con la primera -->
+            <audio id="bgMusic">
+                <source src="music/song1.mp3" type="audio/mpeg">
                 Tu navegador no soporta el audio.
             </audio>
         </div>
